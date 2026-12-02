@@ -317,10 +317,13 @@
       ? "Tax illustration request — IFL Contracts"
       : "Tax illustration request — " + rateLine + ", " + ir35Line;
 
+    // To IFL, not to us. The ask on this page is IFL's illustration, and a draft
+    // addressed to Find Umbrella would send the visitor to the wrong desk — they
+    // would be contacting the introducer instead of the provider they chose.
     const body = [
-      "Hi Find Umbrella,",
+      "Hi IFL Contracts,",
       "",
-      "Please send me my full tax illustration, based on the IFL Contracts match on your results page.",
+      "Please send me my full tax illustration for my contract. Find Umbrella matched me with you.",
       "",
     ];
     if (!isDemo) {
@@ -330,7 +333,7 @@
     }
     body.push("My name:", "Best number to call:", "", "Sent from: " + location.href);
 
-    const href = "mailto:info@findumbrella.co.uk"
+    const href = "mailto:info@iflcontracts.co.uk"
       + "?subject=" + encodeURIComponent(subject)
       + "&body=" + encodeURIComponent(body.join("\n"));
     document.querySelectorAll("[data-illustration-request]").forEach((a) => a.setAttribute("href", href));
